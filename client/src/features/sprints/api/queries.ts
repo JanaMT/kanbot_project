@@ -139,6 +139,8 @@ export function useStartSprint(projectId: string) {
       startSprint(sprintId, data),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: sprintKeys.list(projectId) });
+      queryClient.invalidateQueries({ queryKey: sprintKeys.details() });
+      queryClient.invalidateQueries({ queryKey: sprintKeys.boards() });
       queryClient.invalidateQueries({ queryKey: todoKeys.lists() });
       enqueueSnackbar('Sprint started successfully', { variant: 'success' });
     },
@@ -167,6 +169,8 @@ export function useCompleteSprint(projectId: string) {
       completeSprint(sprintId, data),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: sprintKeys.list(projectId) });
+      queryClient.invalidateQueries({ queryKey: sprintKeys.details() });
+      queryClient.invalidateQueries({ queryKey: sprintKeys.boards() });
       queryClient.invalidateQueries({ queryKey: todoKeys.lists() });
       enqueueSnackbar('Sprint completed successfully', { variant: 'success' });
     },
