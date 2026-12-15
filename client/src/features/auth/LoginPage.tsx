@@ -22,6 +22,7 @@ import { useMutation } from '@tanstack/react-query';
 import { login } from '../../shared/api/auth';
 import { useAuthStore } from './authStore';
 import { ApiError } from '../../shared/api/client';
+import { DEMO_EMAIL, DEMO_MODE, DEMO_PASSWORD } from '../../shared/demo/demoMode';
 
 const loginSchema = z.object({
   email: z.string().email('Enter a valid email address').min(1, 'Email is required'),
@@ -173,6 +174,19 @@ export function LoginPage() {
               {loginMutation.isPending ? 'Logging in...' : 'Log in'}
             </Button>
           </form>
+
+          {DEMO_MODE && (
+            <Button
+              fullWidth
+              variant="outlined"
+              size="large"
+              onClick={() => loginMutation.mutate({ email: DEMO_EMAIL, password: DEMO_PASSWORD })}
+              disabled={loginMutation.isPending}
+              sx={{ mb: 1 }}
+            >
+              Try the demo (no sign-up)
+            </Button>
+          )}
 
           <Typography variant="body2" align="center" color="text.secondary" sx={{ mt: 2 }}>
             Don't have an account?{' '}

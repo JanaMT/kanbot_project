@@ -1,7 +1,8 @@
-import { AppBar, Toolbar, Button, IconButton, Box } from '@mui/material';
+import { AppBar, Toolbar, Button, Chip, IconButton, Box } from '@mui/material';
 import SmartToyIcon from '@mui/icons-material/SmartToy';
 import MenuIcon from '@mui/icons-material/Menu';
 import type { RefObject } from 'react';
+import { DEMO_MODE, resetDemoData } from '../demo/demoMode';
 
 interface TopBarProps {
   onAskAI: () => void;
@@ -44,6 +45,14 @@ export function TopBar({ onAskAI, onMenuClick, showMenuButton, askAiButtonRef, m
           </IconButton>
         )}
         <Box sx={{ flexGrow: 1 }} />
+        {DEMO_MODE && (
+          <>
+            <Chip label="Demo mode · data stays in your browser" size="small" variant="outlined" sx={{ display: { xs: 'none', md: 'inline-flex' } }} />
+            <Button size="small" onClick={resetDemoData} sx={{ textTransform: 'none' }}>
+              Reset demo
+            </Button>
+          </>
+        )}
         <Button
           ref={askAiButtonRef}
           variant="contained"

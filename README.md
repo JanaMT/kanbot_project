@@ -32,6 +32,21 @@ npm run seed           # demo@kanbot.dev / password123
 npm run dev            # → http://localhost:4000/api/health
 ```
 
+### Demo mode (frontend only, no backend)
+
+The client can run without the server: with `VITE_DEMO_MODE=true` every API call is answered inside the browser
+(`client/src/shared/demo/`), using the same sample data as `npm run seed` and the rule-based mock AI.
+Changes are saved in `localStorage`; the **Reset demo** button in the top bar restores the sample data.
+
+```bash
+cd client
+npm install
+VITE_DEMO_MODE=true npm run dev      # on Windows PowerShell: $env:VITE_DEMO_MODE="true"; npm run dev
+```
+
+Deploy on Vercel: Root Directory `client`, add the env var `VITE_DEMO_MODE=true`. `client/vercel.json` handles the SPA routes.
+Without that variable the client talks to the real API at `VITE_API_URL`.
+
 Then follow the [implementation plan](docs/IMPLEMENTATION-PLAN.en.md#5-day-by-day-plan) day by day.
 
 ## Design
