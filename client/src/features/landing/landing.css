@@ -80,7 +80,7 @@ html.kb-landing-active{scroll-behavior:smooth;scroll-padding-top:96px}
 .kb-landing .h2{font-size:30px;line-height:36px}
 .kb-landing .h3{font-size:24px;line-height:32px}
 }
-.kb-landing .stage{height:260vh;position:relative;margin-top:-36vh}
+.kb-landing .stage{height:260vh;position:relative;margin-top:-36vh;pointer-events:none}
 .kb-landing .stage-in{pointer-events:none;position:sticky;top:0;height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:var(--s200);overflow:clip}
 .kb-landing .scene{perspective:1400px;width:min(1040px,100% - 32px)}
 .kb-landing .board{transform-style:preserve-3d;background:var(--s1);border:1px solid var(--line);border-radius:16px;padding:var(--s75);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s75);will-change:transform}
