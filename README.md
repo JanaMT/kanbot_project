@@ -2,7 +2,7 @@
 
 # Kanbot
 
-**Live demo:** https://kanbot-teal.vercel.app (click "Try the demo", no sign-up, no backend needed)
+**Live demo:** https://kanbot-board.vercel.app (click "Try the demo", no sign-up, no backend needed)
 
 > **Your sprint board with an AI teammate.** A personal todo app built around agile sprints (backlog → sprint → board) with a simple AI assistant that writes todos, plans sprints and summarises them.
 
@@ -11,7 +11,7 @@ A **1-week frontend project**. The backend is done. You build the React app.
 | Folder | Status | What it is |
 |---|---|---|
 | [`server/`](server/) | ✅ Complete | Express 5 + TypeScript API: auth (JWT), projects, backlog, sprints, board, AI assistant (mock or real LLM) |
-| `client/` | 🛠 To build | React + TypeScript + Vite. **UI and design are your choice** |
+| [`client/`](client/) | ✅ Complete | React 19 + TypeScript + Vite, MUI, TanStack Query, Zustand, dnd-kit. Landing page at `/`, the app at `/projects` |
 | [`docs/`](docs/) | 📄 | Requirements and implementation plan, in English and Arabic |
 | [`design/`](design/) | 🎨 | Low-fidelity wireframes (no visual design) + logo |
 
