@@ -2,6 +2,8 @@
 
 # Kanbot
 
+**Live demo:** https://kanbot-teal.vercel.app (click "Try the demo", no sign-up, no backend needed)
+
 > **Your sprint board with an AI teammate.** A personal todo app built around agile sprints (backlog → sprint → board) with a simple AI assistant that writes todos, plans sprints and summarises them.
 
 A **1-week frontend project**. The backend is done. You build the React app.
