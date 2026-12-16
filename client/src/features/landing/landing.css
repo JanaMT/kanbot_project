@@ -70,6 +70,20 @@ html.kb-landing-active{scroll-behavior:smooth;scroll-padding-top:96px}
 .kb-landing .tbtn{margin-left:auto}
 }
 .kb-landing .hero{padding:var(--s900) 0 var(--s500)}
+.kb-landing main{overflow-x:clip}
+.kb-landing .hero{position:relative}
+.kb-landing .hero-copy{position:relative;z-index:1;min-width:0}
+.kb-landing .hero-art{display:none}
+@media (min-width:1200px){.kb-landing .hero-art{display:block;position:absolute;right:0;top:72px;width:400px;height:400px;z-index:0;pointer-events:none}}
+.kb-landing .cubes{display:block;width:100%;height:100%;overflow:visible}
+.kb-landing .cubes .flr{fill:var(--btnp-bg);animation:kb-fade 1s var(--ease) .2s both}
+.kb-landing[data-theme=dark] .cubes .flr{fill:rgba(0,0,0,.35)}
+.kb-landing .cubes .cb{animation:kb-drop .7s var(--ease) both}
+.kb-landing .cubes .cb-fade{animation:kb-fade .9s var(--ease) both}
+.kb-landing .cubes .chk{transform-box:fill-box;transform-origin:center;animation:kb-pop .6s var(--ease) both}
+@keyframes kb-drop{from{opacity:0;transform:translateY(-32px)}to{opacity:1;transform:none}}
+@keyframes kb-pop{from{opacity:0;transform:scale(.4)}to{opacity:1;transform:none}}
+@media (min-width:641px){.kb-landing .hero .h1{font-size:48px;line-height:48px}}
 .kb-landing .hero .h1, .kb-landing .hero .t2{max-width:680px}
 .kb-landing .hero .t2{margin-top:var(--s300);color:var(--muted)}
 .kb-landing .cta{display:flex;flex-wrap:wrap;gap:var(--s100);margin-top:var(--s400)}
@@ -177,6 +191,7 @@ html.kb-landing-active{scroll-behavior:smooth;scroll-padding-top:96px}
 @keyframes ping{0%,100%{transform:scale(1)}50%{transform:scale(1.18)}}
 @keyframes eq{0%,100%{transform:scaleY(1)}50%{transform:scaleY(.55)}}
 @media (prefers-reduced-motion:reduce){.kb-landing .bot *{animation:none!important}
+.kb-landing .cubes *{animation:none!important}
 }
 @media (max-width:760px){.kb-landing .fbox{flex-direction:column-reverse;align-items:flex-start;padding:var(--s400) var(--s300);gap:var(--s300)}
 .kb-landing .bot{width:120px;height:120px;border-radius:28px}
@@ -198,9 +213,8 @@ html.kb-landing-active{scroll-behavior:smooth;scroll-padding-top:96px}
 /* Hero entrance: the text and buttons settle in one after another when the page opens. */
 @keyframes kb-rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
 @keyframes kb-fade{from{opacity:0}to{opacity:1}}
-.kb-landing .hero>*{animation:kb-rise .9s var(--ease) both}
-.kb-landing .hero>:nth-child(2){animation-delay:.12s}
-.kb-landing .hero>:nth-child(3){animation-delay:.24s}
-.kb-landing .hero>:nth-child(4){animation-delay:.36s}
-.kb-landing .hero>:nth-child(5){animation-delay:.48s}
+.kb-landing .hero-copy>*{animation:kb-rise .9s var(--ease) both}
+.kb-landing .hero-copy>:nth-child(2){animation-delay:.12s}
+.kb-landing .hero-copy>:nth-child(3){animation-delay:.24s}
+.kb-landing .hero-copy>:nth-child(4){animation-delay:.36s}
 .kb-landing .nav{animation:kb-fade .8s var(--ease) both}

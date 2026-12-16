@@ -106,6 +106,7 @@ const LandingSections = memo(function LandingSections() {
     <>
       <main id="main">
       <section className="hero wrap" id="top">
+        <div className="hero-copy">
         <h1 className="h1 grad">Plan sprints.<br />Ship tasks.<br />Let the assistant handle the busywork.</h1>
         <p className="t2">Kanbot is a sprint board for solo developers and small teams. Keep a backlog, run one sprint at a time, drag cards to done, and ask the assistant to draft todos or sum up the sprint.</p>
         <div className="cta">
@@ -113,6 +114,70 @@ const LandingSections = memo(function LandingSections() {
           <a className="btn btn-g" href="https://github.com/JanaMT/kanbot_project" target="_blank" rel="noopener"><i className="ph ph-github-logo" aria-hidden="true"></i>View on GitHub</a>
         </div>
         {DEMO_MODE && <p className="proof b6"><i className="ph ph-check-circle" aria-hidden="true"></i>No sign up. Your data stays in your browser.</p>}
+        </div>
+        <div className="hero-art" aria-hidden="true">
+          <svg className="cubes" viewBox="0 0 400 400" focusable="false">
+            <ellipse className="flr" cx="188" cy="314" rx="130" ry="30" />
+            <g className="cb" style={{ animationDelay: '0.64s' }}>
+            <polygon points="226,286 188,264 188,220 226,242" fill="#E6EAF1" stroke="#B8C2D2" strokeWidth="1.2" strokeLinejoin="round" />
+            <polygon points="226,286 264,264 264,220 226,242" fill="#CFD7E3" stroke="#B8C2D2" strokeWidth="1.2" strokeLinejoin="round" />
+            <polygon points="226,242 188,220 226,198 264,220" fill="#fff" stroke="#B8C2D2" strokeWidth="1.2" strokeLinejoin="round" />
+            </g>
+            <g className="cb" style={{ animationDelay: '0.86s' }}>
+            <polygon points="226,242 188,220 188,176 226,198" fill="#E6EAF1" stroke="#B8C2D2" strokeWidth="1.2" strokeLinejoin="round" />
+            <polygon points="226,242 264,220 264,176 226,198" fill="#CFD7E3" stroke="#B8C2D2" strokeWidth="1.2" strokeLinejoin="round" />
+            <polygon points="226,198 188,176 226,154 264,176" fill="#fff" stroke="#B8C2D2" strokeWidth="1.2" strokeLinejoin="round" />
+            </g>
+            <g className="cb" style={{ animationDelay: '1.08s' }}>
+            <polygon points="226,198 188,176 188,132 226,154" fill="#E6EAF1" stroke="#B8C2D2" strokeWidth="1.2" strokeLinejoin="round" />
+            <polygon points="226,198 264,176 264,132 226,154" fill="#CFD7E3" stroke="#B8C2D2" strokeWidth="1.2" strokeLinejoin="round" />
+            <polygon points="226,154 188,132 226,110 264,132" fill="#fff" stroke="#B8C2D2" strokeWidth="1.2" strokeLinejoin="round" />
+            </g>
+            <g className="cb" style={{ animationDelay: '1.30s' }}>
+            <polygon points="226,154 188,132 188,88 226,110" fill="#E6EAF1" stroke="#B8C2D2" strokeWidth="1.2" strokeLinejoin="round" />
+            <polygon points="226,154 264,132 264,88 226,110" fill="#CFD7E3" stroke="#B8C2D2" strokeWidth="1.2" strokeLinejoin="round" />
+            <polygon points="226,110 188,88 226,66 264,88" fill="#fff" stroke="#B8C2D2" strokeWidth="1.2" strokeLinejoin="round" />
+            <polygon points="226,100.1 205.1,88 226,75.9 246.9,88" fill="#22C55E" />
+            </g>
+            <g className="cb" style={{ animationDelay: '0.57s' }}>
+            <polygon points="188,308 150,286 150,242 188,264" fill="#E6EAF1" stroke="#B8C2D2" strokeWidth="1.2" strokeLinejoin="round" />
+            <polygon points="188,308 226,286 226,242 188,264" fill="#CFD7E3" stroke="#B8C2D2" strokeWidth="1.2" strokeLinejoin="round" />
+            <polygon points="188,264 150,242 188,220 226,242" fill="#fff" stroke="#B8C2D2" strokeWidth="1.2" strokeLinejoin="round" />
+            </g>
+            <g className="cb" style={{ animationDelay: '0.79s' }}>
+            <polygon points="188,264 150,242 150,198 188,220" fill="#E6EAF1" stroke="#B8C2D2" strokeWidth="1.2" strokeLinejoin="round" />
+            <polygon points="188,264 226,242 226,198 188,220" fill="#CFD7E3" stroke="#B8C2D2" strokeWidth="1.2" strokeLinejoin="round" />
+            <polygon points="188,220 150,198 188,176 226,198" fill="#fff" stroke="#B8C2D2" strokeWidth="1.2" strokeLinejoin="round" />
+            </g>
+            <g className="cb" style={{ animationDelay: '1.01s' }}>
+            <polygon points="188,220 150,198 150,154 188,176" fill="#E6EAF1" stroke="#B8C2D2" strokeWidth="1.2" strokeLinejoin="round" />
+            <polygon points="188,220 226,198 226,154 188,176" fill="#CFD7E3" stroke="#B8C2D2" strokeWidth="1.2" strokeLinejoin="round" />
+            <polygon points="188,176 150,154 188,132 226,154" fill="#fff" stroke="#B8C2D2" strokeWidth="1.2" strokeLinejoin="round" />
+            <polygon points="188,166.1 167.1,154 188,141.9 208.9,154" fill="#4F46E5" />
+            </g>
+            <g className="cb" style={{ animationDelay: '0.50s' }}>
+            <polygon points="150,330 112,308 112,264 150,286" fill="#E6EAF1" stroke="#B8C2D2" strokeWidth="1.2" strokeLinejoin="round" />
+            <polygon points="150,330 188,308 188,264 150,286" fill="#CFD7E3" stroke="#B8C2D2" strokeWidth="1.2" strokeLinejoin="round" />
+            <polygon points="150,286 112,264 150,242 188,264" fill="#fff" stroke="#B8C2D2" strokeWidth="1.2" strokeLinejoin="round" />
+            </g>
+            <g className="cb" style={{ animationDelay: '0.72s' }}>
+            <polygon points="150,286 112,264 112,220 150,242" fill="#E6EAF1" stroke="#B8C2D2" strokeWidth="1.2" strokeLinejoin="round" />
+            <polygon points="150,286 188,264 188,220 150,242" fill="#CFD7E3" stroke="#B8C2D2" strokeWidth="1.2" strokeLinejoin="round" />
+            <polygon points="150,242 112,220 150,198 188,220" fill="#fff" stroke="#B8C2D2" strokeWidth="1.2" strokeLinejoin="round" />
+            <polygon points="150,232.1 129.1,220 150,207.9 170.9,220" fill="#94A3B8" />
+            </g>
+            <g transform="translate(226,62)"><g className="chk" style={{ animationDelay: '1.65s' }}><circle r="16" fill="#22C55E" /><path d="M-7 0 L-2 6 L8 -6" stroke="#fff" strokeWidth="3.4" fill="none" strokeLinecap="round" strokeLinejoin="round" /></g></g>
+            <g className="cb cb-fade" style={{ animationDelay: '2.05s' }}>
+            <g opacity=".75">
+            <polygon points="150,193.6 112,171.6 112,127.6 150,149.6" fill="#E6EAF1" stroke="#B8C2D2" strokeWidth="1.2" strokeLinejoin="round" />
+            <polygon points="150,193.6 188,171.6 188,127.6 150,149.6" fill="#CFD7E3" stroke="#B8C2D2" strokeWidth="1.2" strokeLinejoin="round" />
+            <polygon points="150,149.6 112,127.6 150,105.6 188,127.6" fill="#fff" stroke="#B8C2D2" strokeWidth="1.2" strokeLinejoin="round" />
+            <polygon points="150,139.7 129.1,127.6 150,115.5 170.9,127.6" fill="#38BDF8" />
+            </g>
+            <line x1="150" y1="199.6" x2="150" y2="238" stroke="#94A3B8" strokeWidth="1.4" strokeDasharray="3 5" opacity=".7" />
+            </g>
+          </svg>
+        </div>
       </section>
 
       <section className="stage" id="stage" aria-label="Sample board">
