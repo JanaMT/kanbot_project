@@ -58,7 +58,8 @@ function LandingHeader() {
           <a href="#features">Features</a>
           <a href="#faq">FAQ</a>
           <a href={GITHUB_URL} target="_blank" rel="noopener noreferrer">GitHub</a>
-          <Link to="/login">Sign in</Link>
+          <Link to="/login">Log in</Link>
+          <Link className="btn btn-g btn-sm" to="/register">Sign up</Link>
           <Link className="btn btn-p btn-sm" to="/login">Try the demo</Link>
         </div>
         <button
@@ -87,8 +88,9 @@ function LandingHeader() {
         <a style={{ '--k': 1 } as CSSProperties} href="#features">Features</a>
         <a style={{ '--k': 2 } as CSSProperties} href="#faq">FAQ</a>
         <a style={{ '--k': 3 } as CSSProperties} href={GITHUB_URL} target="_blank" rel="noopener noreferrer">GitHub</a>
-        <Link style={{ '--k': 4 } as CSSProperties} to="/login">Sign in</Link>
-        <Link style={{ '--k': 5 } as CSSProperties} to="/login">Try the demo</Link>
+        <Link style={{ '--k': 4 } as CSSProperties} to="/login">Log in</Link>
+        <Link style={{ '--k': 5 } as CSSProperties} to="/register">Sign up</Link>
+        <Link style={{ '--k': 6 } as CSSProperties} to="/login">Try the demo</Link>
       </div>
     </header>
   );
