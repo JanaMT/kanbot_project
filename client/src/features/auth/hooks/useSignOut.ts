@@ -10,6 +10,6 @@ export function useSignOut() {
   return () => {
     clearSession(true); // Mark as manual logout
     queryClient.clear();
-    navigate('/login', { replace: true });
+    navigate('/', { replace: true }); // back to the landing page
   };
 }

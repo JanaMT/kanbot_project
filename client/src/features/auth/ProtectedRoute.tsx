@@ -11,9 +11,9 @@ export function ProtectedRoute({ children }: ProtectedRouteProps) {
   const location = useLocation();
 
   if (status === 'guest') {
-    // Manual logout: always go to /login without redirect
+    // Manual logout: go back to the landing page, no redirect param
     if (isManualLogout) {
-      return <Navigate to="/login" replace />;
+      return <Navigate to="/" replace />;
     }
     
     // Automatic redirect (expired session, unauthorized): preserve redirect
