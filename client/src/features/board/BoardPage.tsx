@@ -437,7 +437,6 @@ export function BoardPage() {
                     overflow: 'hidden',
                     textOverflow: 'ellipsis',
                     whiteSpace: 'nowrap',
-                    fontStyle: 'Roboto',
                   }}
                 >
                   Goal: {sprint.goal}
