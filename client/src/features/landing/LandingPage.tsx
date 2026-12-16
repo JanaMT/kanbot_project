@@ -3,6 +3,7 @@ import { Link } from 'react-router';
 import { useThemeMode } from '../../shared/theme/ThemeProvider';
 import logoLight from './assets/logo-light.svg';
 import logoDark from './assets/logo-dark.svg';
+import { LandingFaq } from './LandingFaq';
 import { runLandingEffects } from './landingEffects';
 import './landing.css';
 
@@ -180,13 +181,8 @@ const LandingSections = memo(function LandingSections() {
       <section className="sec" id="faq">
         <div className="wrap">
           <div className="fcols"><h2 className="h3">Questions people ask before they try it</h2>
-          <div className="faq">
-            <details data-r style={{ '--d': 0 } as CSSProperties}><summary>Do I need an account?<i className="ph ph-caret-down" aria-hidden="true"></i></summary><p className="b6">No. The demo signs you in as a sample user. You can also create your own account, which is stored only in your browser.</p></details>
-            <details id="privacy" data-r style={{ '--d': 1 } as CSSProperties}><summary>Where is my data saved?<i className="ph ph-caret-down" aria-hidden="true"></i></summary><p className="b6">In your browser's local storage, on your device. Nothing is sent to a server. The Reset demo button in the top bar restores the sample data.</p></details>
-            <details data-r style={{ '--d': 2 } as CSSProperties}><summary>Is the assistant a real AI model in the demo?<i className="ph ph-caret-down" aria-hidden="true"></i></summary><p className="b6">The demo uses built in rules to draft todos, plan a sprint, write a summary and answer questions about your board. The full version can connect to any OpenAI compatible API.</p></details>
-            <details data-r style={{ '--d': 3 } as CSSProperties}><summary>Can more than one sprint be active?<i className="ph ph-caret-down" aria-hidden="true"></i></summary><p className="b6">No. One sprint runs at a time, and planned sprints wait until you start them.</p></details>
-            <details data-r style={{ '--d': 4 } as CSSProperties}><summary>What happens to unfinished todos?<i className="ph ph-caret-down" aria-hidden="true"></i></summary><p className="b6">When you complete a sprint, unfinished todos are carried over instead of being deleted.</p></details>
-          </div></div>
+          <LandingFaq />
+          </div>
         </div>
       </section>
 

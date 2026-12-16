@@ -47,7 +47,6 @@ export function runLandingEffects(root: HTMLElement): () => void {
   sprintProgress();
   assistantChat();
   const stopDemo = dragBoard();
-  privacyHash();
 
   return () => {
     stopDemo();
@@ -390,17 +389,5 @@ export function runLandingEffects(root: HTMLElement): () => void {
       );
     }
     return halt;
-  }
-
-  /** The footer's Privacy link points at the FAQ answer about data, so open it. */
-  function privacyHash() {
-    const details = one<HTMLDetailsElement>('#privacy');
-    if (!details) return;
-    const open = () => {
-      if (window.location.hash === '#privacy') details.open = true;
-    };
-    open();
-    window.addEventListener('hashchange', open);
-    cleanups.push(() => window.removeEventListener('hashchange', open));
   }
 }
