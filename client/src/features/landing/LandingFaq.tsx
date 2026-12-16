@@ -1,4 +1,5 @@
 import { useEffect, useId, useState, type CSSProperties, type ReactNode } from 'react';
+import { DEMO_MODE } from '../../shared/demo/demoMode';
 
 interface FaqItemProps {
   /** Anchor id, so a link such as /#privacy can open this answer. */
@@ -70,8 +71,9 @@ export function LandingFaq() {
         When you complete the sprint, unfinished todos are carried over instead of being deleted.
       </FaqItem>
       <FaqItem anchor="privacy" index={4} question="Is my data private?">
-        In the demo, your data stays on your own device. Nothing is sent to a server, and the Reset demo button
-        restores the sample data.
+        {DEMO_MODE
+          ? 'In the demo, your data stays on your own device. Nothing is sent to a server, and the Reset demo button restores the sample data.'
+          : 'Your projects, sprints and todos are saved to your account.'}
       </FaqItem>
     </div>
   );

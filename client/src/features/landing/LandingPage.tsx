@@ -1,5 +1,6 @@
 import { memo, useEffect, useRef, useState, type CSSProperties } from 'react';
 import { Link } from 'react-router';
+import { DEMO_MODE } from '../../shared/demo/demoMode';
 import { useThemeMode } from '../../shared/theme/ThemeProvider';
 import logoLight from './assets/logo-light.svg';
 import logoDark from './assets/logo-dark.svg';
@@ -59,8 +60,8 @@ function LandingHeader() {
           <a href="#faq">FAQ</a>
           <a href={GITHUB_URL} target="_blank" rel="noopener noreferrer">GitHub</a>
           <Link to="/login">Log in</Link>
-          <Link className="btn btn-g btn-sm" to="/register">Sign up</Link>
-          <Link className="btn btn-p btn-sm" to="/login">Try the demo</Link>
+          <Link className={DEMO_MODE ? 'btn btn-g btn-sm' : 'btn btn-p btn-sm'} to="/register">Sign up</Link>
+          {DEMO_MODE && <Link className="btn btn-p btn-sm" to="/login">Try the demo</Link>}
         </div>
         <button
           type="button"
@@ -90,7 +91,7 @@ function LandingHeader() {
         <a style={{ '--k': 3 } as CSSProperties} href={GITHUB_URL} target="_blank" rel="noopener noreferrer">GitHub</a>
         <Link style={{ '--k': 4 } as CSSProperties} to="/login">Log in</Link>
         <Link style={{ '--k': 5 } as CSSProperties} to="/register">Sign up</Link>
-        <Link style={{ '--k': 6 } as CSSProperties} to="/login">Try the demo</Link>
+        {DEMO_MODE && <Link style={{ '--k': 6 } as CSSProperties} to="/login">Try the demo</Link>}
       </div>
     </header>
   );
@@ -108,10 +109,10 @@ const LandingSections = memo(function LandingSections() {
         <h1 className="h1 grad">Plan sprints.<br />Ship tasks.<br />Let the assistant handle the busywork.</h1>
         <p className="t2">Kanbot is a sprint board for solo developers and small teams. Keep a backlog, run one sprint at a time, drag cards to done, and ask the assistant to draft todos or sum up the sprint.</p>
         <div className="cta">
-          <Link className="btn btn-p" to="/login">Try the live demo <i className="ph ph-arrow-right" aria-hidden="true"></i></Link>
+          <Link className="btn btn-p" to={DEMO_MODE ? '/login' : '/register'}>{DEMO_MODE ? 'Try the live demo' : 'Get started'} <i className="ph ph-arrow-right" aria-hidden="true"></i></Link>
           <a className="btn btn-g" href="https://github.com/JanaMT/kanbot_project" target="_blank" rel="noopener"><i className="ph ph-github-logo" aria-hidden="true"></i>View on GitHub</a>
         </div>
-        <p className="proof b6"><i className="ph ph-check-circle" aria-hidden="true"></i>No sign up. Your data stays in your browser.</p>
+        {DEMO_MODE && <p className="proof b6"><i className="ph ph-check-circle" aria-hidden="true"></i>No sign up. Your data stays in your browser.</p>}
       </section>
 
       <section className="stage" id="stage" aria-label="Sample board">
@@ -175,7 +176,7 @@ const LandingSections = memo(function LandingSections() {
                 <div className="bub u" id="cu"></div>
                 <div className="bub a" id="ca" style={{ display: 'none' }}></div>
                 <div className="drafts" id="cd"><span>Build the login form</span><span>Validate email and password</span><span>Show errors inline</span><span>Add a logout button</span></div>
-                <p className="note">The demo answers with built in rules. The full version can connect to any OpenAI compatible API.</p>
+                {DEMO_MODE && <p className="note">The demo answers with built in rules. The full version can connect to any OpenAI compatible API.</p>}
               </div>
             </article>
           </div>
@@ -193,10 +194,10 @@ const LandingSections = memo(function LandingSections() {
       <section className="final wrap">
         <div className="fbox" data-r>
           <div className="fcopy">
-            <h2 className="h3 grad">Open the demo and plan a sprint</h2>
+            <h2 className="h3 grad">{DEMO_MODE ? 'Open the demo and plan a sprint' : 'Create an account and plan a sprint'}</h2>
             <p className="b3 muted">It takes a few clicks to move a card from the backlog to done.</p>
-            <div className="cta" style={{ marginTop: 'var(--s75)' }}><Link className="btn btn-p" to="/login">Try the live demo <i className="ph ph-arrow-right" aria-hidden="true"></i></Link></div>
-            <p className="proof b6" style={{ marginTop: 0 }}><i className="ph ph-check-circle" aria-hidden="true"></i>No sign up. Reset the data whenever you like.</p>
+            <div className="cta" style={{ marginTop: 'var(--s75)' }}><Link className="btn btn-p" to={DEMO_MODE ? '/login' : '/register'}>{DEMO_MODE ? 'Try the live demo' : 'Get started'} <i className="ph ph-arrow-right" aria-hidden="true"></i></Link></div>
+            {DEMO_MODE && <p className="proof b6" style={{ marginTop: 0 }}><i className="ph ph-check-circle" aria-hidden="true"></i>No sign up. Reset the data whenever you like.</p>}
           </div>
           <svg className="bot" viewBox="0 0 512 512" aria-hidden="true" focusable="false">
       <rect width="512" height="512" rx="112" fill="#4F46E5"/>
@@ -219,10 +220,10 @@ const LandingSections = memo(function LandingSections() {
           <div className="fg">
             <div><a className="brand" href="#top" aria-label="Kanbot home"><img className="lg lg-light" src={logoLight} alt="Kanbot" /><img className="lg lg-dark" src={logoDark} alt="Kanbot" /></a><p className="b6 muted" style={{ marginTop: 12, maxWidth: 280 }}>A sprint board with an AI assistant, built by Jana.</p></div>
             <div><h2>Product</h2><ul><li><a href="#how">How it works</a></li><li><a href="#features">Features</a></li><li><a href="#faq">FAQ</a></li></ul></div>
-            <div><h2>Project</h2><ul><li><Link to="/login">Live demo</Link></li><li><a href="https://github.com/JanaMT/kanbot_project" target="_blank" rel="noopener">GitHub repository</a></li><li><a href="https://github.com/JanaMT/kanbot_project/issues" target="_blank" rel="noopener">Report an issue</a></li></ul></div>
+            <div><h2>Project</h2><ul><li><Link to="/login">{DEMO_MODE ? 'Live demo' : 'Log in'}</Link></li><li><a href="https://github.com/JanaMT/kanbot_project" target="_blank" rel="noopener">GitHub repository</a></li><li><a href="https://github.com/JanaMT/kanbot_project/issues" target="_blank" rel="noopener">Report an issue</a></li></ul></div>
             <div><h2>Legal</h2><ul><li><a href="#privacy" id="plink">Privacy</a></li></ul></div>
           </div>
-          <div className="fb cap"><span>© 2026 Kanbot. Demo data never leaves your browser.</span><a href="#top">Back to top</a></div>
+          <div className="fb cap"><span>{DEMO_MODE ? '© 2026 Kanbot. Demo data never leaves your browser.' : '© 2026 Kanbot.'}</span><a href="#top">Back to top</a></div>
         </div>
       </footer>
     </>
