@@ -77,7 +77,6 @@ html.kb-landing-active{scroll-behavior:smooth;scroll-padding-top:96px}
 @media (min-width:1200px){.kb-landing .hero-art{display:block;position:absolute;right:0;top:72px;width:400px;height:400px;z-index:0;pointer-events:none}}
 .kb-landing .cubes{display:block;width:100%;height:100%;overflow:visible}
 .kb-landing .cubes .flr{fill:var(--btnp-bg);animation:kb-fade 1s var(--ease) .2s both}
-.kb-landing[data-theme=dark] .cubes .flr{fill:rgba(0,0,0,.35)}
 .kb-landing .cubes .cb{animation:kb-drop .7s var(--ease) both}
 .kb-landing .cubes .cb-fade{animation:kb-fade .9s var(--ease) both}
 .kb-landing .cubes .chk{transform-box:fill-box;transform-origin:center;animation:kb-pop .6s var(--ease) both}
