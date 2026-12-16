@@ -2,6 +2,8 @@
 
 # Kanbot
 
+**Live demo:** https://kanbot-teal.vercel.app (click "Try the demo", no sign-up, no backend needed)
+
 > **Your sprint board with an AI teammate.** A personal todo app built around agile sprints (backlog → sprint → board) with a simple AI assistant that writes todos, plans sprints and summarises them.
 
 A **1-week frontend project**. The backend is done. You build the React app.
@@ -31,6 +33,21 @@ cp .env.example .env   # AI runs in free mock mode until you add AI_API_KEY
 npm run seed           # demo@kanbot.dev / password123
 npm run dev            # → http://localhost:4000/api/health
 ```
+
+### Demo mode (frontend only, no backend)
+
+The client can run without the server: with `VITE_DEMO_MODE=true` every API call is answered inside the browser
+(`client/src/shared/demo/`), using the same sample data as `npm run seed` and the rule-based mock AI.
+Changes are saved in `localStorage`; the **Reset demo** button in the top bar restores the sample data.
+
+```bash
+cd client
+npm install
+VITE_DEMO_MODE=true npm run dev      # on Windows PowerShell: $env:VITE_DEMO_MODE="true"; npm run dev
+```
+
+Deploy on Vercel: Root Directory `client`, add the env var `VITE_DEMO_MODE=true`. `client/vercel.json` handles the SPA routes.
+Without that variable the client talks to the real API at `VITE_API_URL`.
 
 Then follow the [implementation plan](docs/IMPLEMENTATION-PLAN.en.md#5-day-by-day-plan) day by day.
 

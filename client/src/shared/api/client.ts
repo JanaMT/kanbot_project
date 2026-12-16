@@ -1,5 +1,6 @@
 import axios, { AxiosError, type InternalAxiosRequestConfig } from 'axios';
 import type { ApiErrorBody } from '../types/api';
+import { DEMO_MODE } from '../demo/demoMode';
 
 const BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost:4000/api';
 
@@ -9,6 +10,12 @@ export const apiClient = axios.create({
     'Content-Type': 'application/json',
   },
 });
+
+// Demo mode (VITE_DEMO_MODE=true): answer every request in the browser, no backend.
+// Loaded lazily so the demo code is not part of a normal build's first load.
+if (DEMO_MODE) {
+  apiClient.defaults.adapter = async (config) => (await import('../demo/adapter')).demoAdapter(config);
+}
 
 // Type for our custom error
 export class ApiError extends Error {
